@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus Perfis Sociais</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      min-height: 760px;
+    }
+
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid #2a2a2a;
+      margin-bottom: 12px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .draggable-image {
+      position: fixed;
+      top: 190px;
+      left: 20px;
+      width: 150px;
+      height: auto;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-drag: none;
+      z-index: 1;
+    }
+
+    .draggable-image:active {
+      cursor: grabbing;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .social-button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      background: #1b1b1b;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-button:hover {
+      transform: translateY(-2px);
+      background: #242424;
+      border-color: #444;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2d2d2d;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .icon img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .label {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <img class="draggable-image" src="images/imagem1.png" alt="Imagem 1" style="top: 40px; left: 40px;">
+    <img class="draggable-image" src="images/imagem2.png" alt="Imagem 2" style="top: 80px; left: 220px;">
+    <img class="draggable-image" src="images/imagem3.png" alt="Imagem 3" style="top: 140px; left: 420px;">
+    <img class="draggable-image" src="images/imagem4.png" alt="Imagem 4" style="top: 220px; left: 120px;">
+    <img class="draggable-image" src="images/imagem5.png" alt="Imagem 5" style="top: 260px; left: 340px;">
+    <img class="draggable-image" src="images/imagem6.png" alt="Imagem 6" style="top: 320px; left: 560px;">
+    <img class="draggable-image" src="images/imagem7.png" alt="Imagem 7" style="top: 400px; left: 60px;">
+    <img class="draggable-image" src="images/imagem8.png" alt="Imagem 8" style="top: 460px; left: 260px;">
+    <img class="draggable-image" src="images/imagem9.png" alt="Imagem 9" style="top: 520px; left: 480px;">
+    <img class="draggable-image" src="images/imagem10.png" alt="Imagem 10" style="top: 600px; left: 160px;">
+    <img class="draggable-image" src="images/imagem11.png" alt="Imagem 11" style="top: 40px; left: 760px;">
+    <img class="draggable-image" src="images/imagem12.png" alt="Imagem 12" style="top: 120px; left: 940px;">
+    <img class="draggable-image" src="images/imagem13.png" alt="Imagem 13" style="top: 220px; left: 820px;">
+    <img class="draggable-image" src="images/imagem14.png" alt="Imagem 14" style="top: 300px; left: 1040px;">
+    <img class="draggable-image" src="images/imagem15.png" alt="Imagem 15" style="top: 380px; left: 900px;">
+    <img class="draggable-image" src="images/imagem16.png" alt="Imagem 16" style="top: 480px; left: 760px;">
+    <img class="draggable-image" src="images/imagem17.png" alt="Imagem 17" style="top: 560px; left: 980px;">
+    <img class="draggable-image" src="images/imagem18.png" alt="Imagem 18" style="top: 660px; left: 820px;">
+    <img class="draggable-image" src="images/imagem19.png" alt="Imagem 19" style="top: 720px; left: 1060px;">
+    <img class="draggable-image" src="images/imagem20.png" alt="Imagem 20" style="top: 800px; left: 620px;">
+
+    <div class="profile-header">
+      <img class="profile-photo" src="images/foto-perfil.gif" alt="Foto de perfil">
+      <div class="profile-name">Seu Nome</div>
+    </div>
+
+    <h1 class="title">Meus Perfis</h1>
+
+    <section class="social-list">
+      <a class="social-button" href="https://www.instagram.com/lucasmvp__/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/insta.png" alt="Instagram">
+        </span>
+        <span class="label">Instagram</span>
+      </a>
+
+      <a class="social-button" href="https://x.com/LucasBruxao" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/twitter.png" alt="Twitter (X)">
+        </span>
+        <span class="label">Twitter (X)</span>
+      </a>
+
+      <a class="social-button" href="https://open.spotify.com/user/lucasbruxao?si=3d2e493c5cb74125" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/spotify.png" alt="Spotify">
+        </span>
+        <span class="label">Spotify</span>
+      </a>
+
+      <a class="social-button" href="https://www.twitch.tv/lucasbruxao1xd" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/twitch.png" alt="Twitch">
+        </span>
+        <span class="label">Twitch</span>
+      </a>
+
+      <a class="social-button" href="https://steamcommunity.com/id/lucasbruxao/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/steam.png" alt="Steam">
+        </span>
+        <span class="label">Steam</span>
+      </a>
+
+      <a class="social-button" href="https://maratona.social/@lucasbruxao1xd" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/maratona.png" alt="Maratona.App">
+        </span>
+        <span class="label">Maratona.App</span>
+      </a>
+
+      <a class="social-button" href="https://boxd.it/3t0gf" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/letterboxd.png" alt="Letterboxd">
+        </span>
+        <span class="label">Letterboxd</span>
+      </a>
+
+      <a class="social-button" href="https://yourgamerprofile.com/LucasBruxao" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <img src="icons/yourgamerprofile.png" alt="Your Gamer Profile">
+        </span>
+        <span class="label">Your Gamer Profile</span>
+      </a>
+    </section>
+  </main>
+      <script>
+    (function () {
+      const images = document.querySelectorAll('.draggable-image');
+
+      let activeImage = null;
+      let isDragging = false;
+      let shiftX = 0;
+      let shiftY = 0;
+
+      images.forEach(function (image) {
+        image.addEventListener('dragstart', function (e) {
+          e.preventDefault();
+        });
+
+        image.addEventListener('mousedown', function (e) {
+          const imageRect = image.getBoundingClientRect();
+          activeImage = image;
+          isDragging = true;
+          shiftX = e.clientX - imageRect.left;
+          shiftY = e.clientY - imageRect.top;
+          activeImage.style.cursor = 'grabbing';
+        });
+      });
+
+      document.addEventListener('mousemove', function (e) {
+        if (!isDragging || !activeImage) return;
+
+        const imageWidth = activeImage.offsetWidth;
+        const imageHeight = activeImage.offsetHeight;
+
+        let newLeft = e.clientX - shiftX;
+        let newTop = e.clientY - shiftY;
+
+        const maxLeft = window.innerWidth - imageWidth;
+        const maxTop = window.innerHeight - imageHeight;
+
+        if (newLeft < 0) newLeft = 0;
+        if (newTop < 0) newTop = 0;
+        if (newLeft > maxLeft) newLeft = maxLeft;
+        if (newTop > maxTop) newTop = maxTop;
+
+        activeImage.style.left = newLeft + 'px';
+        activeImage.style.top = newTop + 'px';
+      });
+
+      document.addEventListener('mouseup', function () {
+        if (activeImage) {
+          activeImage.style.cursor = 'grab';
+        }
+        isDragging = false;
+        activeImage = null;
+      });
+    })();
+  </script>
+</body>
+</html>
