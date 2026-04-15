@@ -10,6 +10,7 @@
       padding: 0;
       box-sizing: border-box;
       font-family: Arial, Helvetica, sans-serif;
+      cursor: url("images/cursor.png") 16 16, auto;
     }
 
     body {
@@ -65,18 +66,16 @@
 
     .draggable-image {
       position: fixed;
-      top: 190px;
-      left: 20px;
       width: 150px;
       height: auto;
-      cursor: grab;
       user-select: none;
       -webkit-user-drag: none;
       z-index: 1;
+      cursor: url("images/cursor.png") 16 16, grab;
     }
 
     .draggable-image:active {
-      cursor: grabbing;
+      cursor: url("images/cursor.png") 16 16, grabbing;
     }
 
     .social-list {
@@ -99,6 +98,7 @@
       color: #fff;
       text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: url("images/cursor.png") 16 16, pointer;
     }
 
     .social-button:hover {
@@ -117,12 +117,6 @@
       background: #2d2d2d;
       flex-shrink: 0;
       overflow: hidden;
-    }
-
-    .icon svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
     }
 
     .icon img {
@@ -156,7 +150,7 @@
     <img class="draggable-image" src="images/imagem13.png" alt="Imagem 13">
     <img class="draggable-image" src="images/imagem14.png" alt="Imagem 14">
     <img class="draggable-image" src="images/imagem15.png" alt="Imagem 15">
-    
+
     <div class="profile-header">
       <img class="profile-photo" src="images/foto-perfil.png" alt="Foto de perfil">
       <div class="profile-name">Lucas Matheus</div>
@@ -222,7 +216,8 @@
       </a>
     </section>
   </main>
-          <script>
+
+  <script>
     (function () {
       const images = document.querySelectorAll('.draggable-image');
       const container = document.querySelector('.container');
@@ -367,7 +362,7 @@
           isDragging = true;
           shiftX = e.clientX - imageRect.left;
           shiftY = e.clientY - imageRect.top;
-          activeImage.style.cursor = 'grabbing';
+          activeImage.style.cursor = 'url(\"images/cursor.png\") 16 16, grabbing';
         });
       });
 
@@ -394,7 +389,7 @@
 
       document.addEventListener('mouseup', function () {
         if (activeImage) {
-          activeImage.style.cursor = 'grab';
+          activeImage.style.cursor = 'url(\"images/cursor.png\") 16 16, grab';
         }
         isDragging = false;
         activeImage = null;
