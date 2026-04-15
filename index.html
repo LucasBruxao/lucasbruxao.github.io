@@ -141,30 +141,25 @@
 </head>
 <body>
   <main class="container">
-    <img class="draggable-image" src="images/imagem1.png" alt="Imagem 1" style="top: 40px; left: 40px;">
-    <img class="draggable-image" src="images/imagem2.png" alt="Imagem 2" style="top: 80px; left: 220px;">
-    <img class="draggable-image" src="images/imagem3.png" alt="Imagem 3" style="top: 140px; left: 420px;">
-    <img class="draggable-image" src="images/imagem4.png" alt="Imagem 4" style="top: 220px; left: 120px;">
-    <img class="draggable-image" src="images/imagem5.png" alt="Imagem 5" style="top: 260px; left: 340px;">
-    <img class="draggable-image" src="images/imagem6.png" alt="Imagem 6" style="top: 320px; left: 560px;">
-    <img class="draggable-image" src="images/imagem7.png" alt="Imagem 7" style="top: 400px; left: 60px;">
-    <img class="draggable-image" src="images/imagem8.png" alt="Imagem 8" style="top: 460px; left: 260px;">
-    <img class="draggable-image" src="images/imagem9.png" alt="Imagem 9" style="top: 520px; left: 480px;">
-    <img class="draggable-image" src="images/imagem10.png" alt="Imagem 10" style="top: 600px; left: 160px;">
-    <img class="draggable-image" src="images/imagem11.png" alt="Imagem 11" style="top: 40px; left: 760px;">
-    <img class="draggable-image" src="images/imagem12.png" alt="Imagem 12" style="top: 120px; left: 940px;">
-    <img class="draggable-image" src="images/imagem13.png" alt="Imagem 13" style="top: 220px; left: 820px;">
-    <img class="draggable-image" src="images/imagem14.png" alt="Imagem 14" style="top: 300px; left: 1040px;">
-    <img class="draggable-image" src="images/imagem15.png" alt="Imagem 15" style="top: 380px; left: 900px;">
-    <img class="draggable-image" src="images/imagem16.png" alt="Imagem 16" style="top: 480px; left: 760px;">
-    <img class="draggable-image" src="images/imagem17.png" alt="Imagem 17" style="top: 560px; left: 980px;">
-    <img class="draggable-image" src="images/imagem18.png" alt="Imagem 18" style="top: 660px; left: 820px;">
-    <img class="draggable-image" src="images/imagem19.png" alt="Imagem 19" style="top: 720px; left: 1060px;">
-    <img class="draggable-image" src="images/imagem20.png" alt="Imagem 20" style="top: 800px; left: 620px;">
-
+    <img class="draggable-image" src="images/imagem1.png" alt="Imagem 1">
+    <img class="draggable-image" src="images/imagem2.png" alt="Imagem 2">
+    <img class="draggable-image" src="images/imagem3.png" alt="Imagem 3">
+    <img class="draggable-image" src="images/imagem4.png" alt="Imagem 4">
+    <img class="draggable-image" src="images/imagem5.png" alt="Imagem 5">
+    <img class="draggable-image" src="images/imagem6.png" alt="Imagem 6">
+    <img class="draggable-image" src="images/imagem7.png" alt="Imagem 7">
+    <img class="draggable-image" src="images/imagem8.png" alt="Imagem 8">
+    <img class="draggable-image" src="images/imagem9.png" alt="Imagem 9">
+    <img class="draggable-image" src="images/imagem10.png" alt="Imagem 10">
+    <img class="draggable-image" src="images/imagem11.png" alt="Imagem 11">
+    <img class="draggable-image" src="images/imagem12.png" alt="Imagem 12">
+    <img class="draggable-image" src="images/imagem13.png" alt="Imagem 13">
+    <img class="draggable-image" src="images/imagem14.png" alt="Imagem 14">
+    <img class="draggable-image" src="images/imagem15.png" alt="Imagem 15">
+    
     <div class="profile-header">
-      <img class="profile-photo" src="images/foto-perfil.gif" alt="Foto de perfil">
-      <div class="profile-name">Seu Nome</div>
+      <img class="profile-photo" src="images/foto-perfil.png" alt="Foto de perfil">
+      <div class="profile-name">Lucas Matheus</div>
     </div>
 
     <h1 class="title">Meus Perfis</h1>
@@ -227,14 +222,139 @@
       </a>
     </section>
   </main>
-      <script>
+          <script>
     (function () {
       const images = document.querySelectorAll('.draggable-image');
+      const container = document.querySelector('.container');
 
       let activeImage = null;
       let isDragging = false;
       let shiftX = 0;
       let shiftY = 0;
+
+      function intersects(rectA, rectB) {
+        return !(
+          rectA.right <= rectB.left ||
+          rectA.left >= rectB.right ||
+          rectA.bottom <= rectB.top ||
+          rectA.top >= rectB.bottom
+        );
+      }
+
+      function buildCandidates(imageWidth, imageHeight, reservedRect, padding, gapX, gapY) {
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const candidates = [];
+
+        const stepX = imageWidth + gapX;
+        const stepY = imageHeight + gapY;
+
+        const usableWidth = viewportWidth - padding * 2 - imageWidth;
+        const usableHeight = viewportHeight - padding * 2 - imageHeight;
+
+        const cols = Math.max(1, Math.floor(usableWidth / stepX) + 1);
+        const rows = Math.max(1, Math.floor(usableHeight / stepY) + 1);
+
+        const totalGridWidth = (cols - 1) * stepX + imageWidth;
+        const totalGridHeight = (rows - 1) * stepY + imageHeight;
+
+        const startX = Math.max(padding, Math.round((viewportWidth - totalGridWidth) / 2));
+        const startY = Math.max(padding, Math.round((viewportHeight - totalGridHeight) / 2));
+
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            let x = startX + col * stepX;
+            let y = startY + row * stepY;
+
+            if (row % 2 === 1) {
+              x += Math.round(stepX * 0.18);
+            }
+
+            x = Math.max(padding, Math.min(x, viewportWidth - imageWidth - padding));
+            y = Math.max(padding, Math.min(y, viewportHeight - imageHeight - padding));
+
+            const rect = {
+              left: x,
+              top: y,
+              right: x + imageWidth,
+              bottom: y + imageHeight
+            };
+
+            if (!intersects(rect, reservedRect)) {
+              candidates.push({ left: x, top: y });
+            }
+          }
+        }
+
+        return candidates;
+      }
+
+      function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      function distributeImagesOnLoad() {
+        if (!images.length || !container) return;
+
+        const firstImage = images[0];
+        const imageWidth = firstImage.offsetWidth || 150;
+        const imageHeight = firstImage.offsetHeight || 150;
+        const padding = 24;
+        const safetyMargin = 36;
+
+        const containerRect = container.getBoundingClientRect();
+        const reservedRect = {
+          left: Math.max(0, containerRect.left - safetyMargin),
+          top: Math.max(0, containerRect.top - safetyMargin),
+          right: Math.min(window.innerWidth, containerRect.right + safetyMargin),
+          bottom: Math.min(window.innerHeight, containerRect.bottom + safetyMargin)
+        };
+
+        const gapConfigs = [
+          { gapX: 90, gapY: 90 },
+          { gapX: 70, gapY: 70 },
+          { gapX: 55, gapY: 55 },
+          { gapX: 40, gapY: 40 },
+          { gapX: 28, gapY: 28 }
+        ];
+
+        let candidates = [];
+
+        for (const config of gapConfigs) {
+          candidates = buildCandidates(imageWidth, imageHeight, reservedRect, padding, config.gapX, config.gapY);
+          if (candidates.length >= images.length) break;
+        }
+
+        if (candidates.length < images.length) {
+          const fallback = [];
+          const leftX = padding;
+          const rightX = window.innerWidth - imageWidth - padding;
+          const topY = padding;
+          const bottomY = window.innerHeight - imageHeight - padding;
+
+          for (let i = 0; i < images.length; i++) {
+            if (i % 4 === 0) fallback.push({ left: leftX, top: topY + i * 12 });
+            else if (i % 4 === 1) fallback.push({ left: rightX, top: topY + i * 12 });
+            else if (i % 4 === 2) fallback.push({ left: leftX + i * 18, top: topY });
+            else fallback.push({ left: leftX + i * 18, top: bottomY });
+          }
+
+          candidates = fallback;
+        }
+
+        shuffleArray(candidates);
+
+        images.forEach(function (image, index) {
+          const position = candidates[index];
+          if (!position) return;
+          image.style.left = position.left + 'px';
+          image.style.top = position.top + 'px';
+        });
+      }
 
       images.forEach(function (image) {
         image.addEventListener('dragstart', function (e) {
@@ -278,6 +398,10 @@
         }
         isDragging = false;
         activeImage = null;
+      });
+
+      window.addEventListener('load', function () {
+        setTimeout(distributeImagesOnLoad, 50);
       });
     })();
   </script>
